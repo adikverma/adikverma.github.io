@@ -136,7 +136,7 @@
   grid-template-columns: 1.05fr 1fr;
 }
 
-/* Ch 4: Ballpoint Pen — vertical triptych */
+/* Ch 4: Ballpoint Pen — featured full-width tree followed by vertical triptych */
 .art-row-ballpoint {
   grid-template-columns: 1.03fr 1fr 1fr;
 }

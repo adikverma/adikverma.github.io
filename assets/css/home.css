@@ -332,10 +332,8 @@ html:not(.js) .section-media img {
 
 .ext-links {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem 1.35rem;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 @media (min-width: 900px) {
@@ -751,11 +749,25 @@ html.js .section-article.is-entering .info-row:nth-child(6) { animation-delay: 2
   color: var(--text-secondary);
 }
 
+.audio-btn.is-enabled,
 .audio-btn.is-playing {
   color: var(--text-primary);
 }
 
-.audio-btn.is-playing .icon-muted {
+.audio-btn .icon-ready {
+  display: none;
+}
+
+.audio-btn.is-enabled:not(.is-playing) .icon-muted {
+  display: none;
+}
+
+.audio-btn.is-enabled:not(.is-playing) .icon-ready {
+  display: block;
+}
+
+.audio-btn.is-playing .icon-muted,
+.audio-btn.is-playing .icon-ready {
   display: none;
 }
 

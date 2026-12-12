@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'portfolio-audio';
+const STORAGE_KEY = 'portfolio-audio-v2';
 const TARGET_VOLUME = 0.36;
 const FADE_IN_MS = 1100;
 const FADE_OUT_MS = 300;
@@ -11,7 +11,7 @@ export function initAudio() {
 
   let fadeRaf = 0;
   let playing = false;
-  let wantsPlay = false;
+  let wantsPlay = true;
   let pausedByHidden = false;
   let unlockArmed = false;
 
@@ -61,20 +61,24 @@ export function initAudio() {
 
   const syncUI = () => {
     btn.classList.toggle('is-playing', playing);
-    btn.setAttribute('aria-pressed', String(playing));
+    btn.classList.toggle('is-enabled', wantsPlay);
+    btn.setAttribute('aria-pressed', String(wantsPlay));
     btn.setAttribute('aria-label', playing ? 'Pause ambient audio' : 'Play ambient audio');
-    label.textContent = playing ? 'Playing' : 'Sound';
+    label.textContent = playing ? 'Playing' : wantsPlay ? 'Sound' : 'Muted';
   };
 
   const disarmUnlock = () => {
     if (!unlockArmed) return;
     unlockArmed = false;
     window.removeEventListener('pointerdown', handleFirstGesture, true);
+    window.removeEventListener('touchend', handleFirstGesture, true);
+    window.removeEventListener('click', handleFirstGesture, true);
     window.removeEventListener('keydown', handleFirstGesture, true);
   };
 
   const startPlayback = async () => {
     cancelFade();
+    audio.muted = false;
     audio.volume = 0;
     try {
       await audio.play();
@@ -112,14 +116,17 @@ export function initAudio() {
       disarmUnlock();
       return;
     }
-    disarmUnlock();
-    startPlayback();
+    startPlayback().then((ok) => {
+      if (ok) disarmUnlock();
+    });
   }
 
   const armUnlock = () => {
     if (unlockArmed) return;
     unlockArmed = true;
     window.addEventListener('pointerdown', handleFirstGesture, { capture: true, passive: true });
+    window.addEventListener('touchend', handleFirstGesture, { capture: true, passive: true });
+    window.addEventListener('click', handleFirstGesture, { capture: true, passive: true });
     window.addEventListener('keydown', handleFirstGesture, { capture: true, passive: true });
   };
 
@@ -158,12 +165,15 @@ export function initAudio() {
     }
   });
 
-  syncUI();
-
-  // Attempt soft playback on open unless the visitor previously muted audio.
-  // If browser autoplay policy blocks it, wait cleanly for first interaction or toggle click.
-  if (readSaved() !== 'off') {
+  // Sound is ON by default unless the visitor explicitly muted it.
+  // Attempts immediate playback; if the browser blocks autoplay, unlocks on first interaction.
+  if (readSaved() === 'off') {
+    wantsPlay = false;
+    audio.pause();
+    syncUI();
+  } else {
     wantsPlay = true;
+    syncUI();
     startPlayback().then((ok) => {
       if (!ok && wantsPlay) armUnlock();
     });
