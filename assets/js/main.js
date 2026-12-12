@@ -6,12 +6,14 @@ import { createCourseController } from './course.js';
 import { createRenderLoop } from './render-loop.js';
 import { initInput } from './input.js';
 import { initArtDiary } from './art/main.js';
+import { initAudio } from './audio.js';
 
 const guard = (fn) => { try { return fn(); } catch { return null; } };
 document.documentElement.classList.add('is-app');
 guard(initMode);
 guard(initMailto);
 guard(initArtDiary);
+guard(initAudio);
 
 guard(() => {
   const $ = (id) => document.getElementById(id);

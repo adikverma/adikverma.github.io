@@ -6,6 +6,6 @@
     "dev": "node server.mjs",
     "start": "node server.mjs",
     "build": "node -e \"console.log('Static site ready.')\"",
-    "lint": "node --check server.mjs assets/js/theme-init.js assets/js/main.js assets/js/input.js assets/js/course.js assets/js/art/gallery-state.js assets/js/art/main.js"
+    "lint": "node --check server.mjs assets/js/theme-init.js assets/js/main.js assets/js/audio.js assets/js/input.js assets/js/course.js assets/js/art/gallery-state.js assets/js/art/main.js"
   }
 }

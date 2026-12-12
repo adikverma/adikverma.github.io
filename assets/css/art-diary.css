@@ -382,10 +382,15 @@
 }
 
 .cinema-bar,
-.cinema-stage,
+.cinema-stage {
+  position: relative;
+  z-index: 2;
+}
+
 .cinema-foot {
   position: relative;
   z-index: 1;
+  pointer-events: none;
 }
 
 .cinema-bar {
@@ -431,6 +436,7 @@
   font-size: 0.84rem;
   cursor: pointer;
   white-space: nowrap;
+  touch-action: manipulation;
   transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 
@@ -469,6 +475,7 @@
   place-items: center;
   cursor: pointer;
   flex-shrink: 0;
+  touch-action: manipulation;
   transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
@@ -538,6 +545,10 @@
   user-select: none;
 }
 
+.cinema-watermark[hidden] {
+  display: none;
+}
+
 .cinema-foot {
   min-height: 54px;
   padding: 0.65rem clamp(1rem, 3vw, 2rem) 1.1rem;
@@ -591,7 +602,7 @@
 
   .cinema-nav {
     position: fixed;
-    bottom: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     z-index: 3;
     width: 44px;
     height: 44px;
@@ -607,7 +618,7 @@
   }
 
   .cinema-foot {
-    padding-bottom: 4.2rem;
+    padding-bottom: calc(4.2rem + env(safe-area-inset-bottom, 0px));
   }
 
   .cinema-hint {

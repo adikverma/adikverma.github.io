@@ -20,6 +20,9 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
+  '.m4a': 'audio/mp4',
+  '.mp3': 'audio/mpeg',
+  '.ogg': 'audio/ogg',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
 };
@@ -88,8 +91,28 @@ const server = http.createServer(async (req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
     const body = await fs.readFile(filePath);
+    const range = req.headers.range;
+    if (range && range.startsWith('bytes=')) {
+      const [startStr, endStr] = range.slice(6).split('-');
+      const start = startStr ? Number(startStr) : 0;
+      const end = endStr ? Math.min(Number(endStr), body.length - 1) : body.length - 1;
+      if (!Number.isNaN(start) && !Number.isNaN(end) && start <= end && start < body.length) {
+        const slice = body.subarray(start, end + 1);
+        res.writeHead(206, {
+          'Content-Type': contentType,
+          'Content-Range': `bytes ${start}-${end}/${body.length}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': String(slice.length),
+          'Cache-Control': 'no-cache',
+        });
+        res.end(method === 'HEAD' ? undefined : slice);
+        return;
+      }
+    }
     res.writeHead(200, {
       'Content-Type': contentType,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(body.length),
       'Cache-Control': 'no-cache',
     });
     res.end(method === 'HEAD' ? undefined : body);

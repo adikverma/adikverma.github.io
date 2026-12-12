@@ -15,6 +15,7 @@ export function initArtDiary() {
   const nextBtn = document.getElementById('cinema-next');
   const closeBtn = document.getElementById('cinema-close');
   const backdropEl = document.getElementById('cinema-backdrop');
+  const watermarkEl = document.getElementById('cinema-watermark');
 
   // Prevent right-click "Open image in new tab" / "Save image" and drag-out on artworks.
   const blockImageActions = (event) => {
@@ -34,6 +35,7 @@ export function initArtDiary() {
       alt: thumbImg ? thumbImg.alt : '',
       chapter: trigger.dataset.chapter || '',
       caption: trigger.dataset.caption || '',
+      watermark: !trigger.closest('[data-watermark="false"]'),
     };
   });
 
@@ -65,6 +67,10 @@ export function initArtDiary() {
     } else {
       captionEl.textContent = '';
       captionEl.hidden = true;
+    }
+
+    if (watermarkEl) {
+      watermarkEl.hidden = !item.watermark;
     }
 
     const token = ++loadToken;
@@ -188,6 +194,7 @@ export function initArtDiary() {
     'touchstart',
     (event) => {
       if (!state.isOpen || event.touches.length !== 1) return;
+      if (event.target instanceof Element && event.target.closest('button')) return;
       touchStartX = event.touches[0].clientX;
       touchStartY = event.touches[0].clientY;
       trackingTouch = true;
