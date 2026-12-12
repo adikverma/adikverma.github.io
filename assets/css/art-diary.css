@@ -1,0 +1,635 @@
+/* Embedded Art Diary inside Section 04 (#art) + Full-Screen Cinema Focus Mode */
+
+.art-diary {
+  --art-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --art-radius-frame: 9px;
+  --art-radius-img: 5px;
+}
+
+/* ── Diary Opening Note ────────────────────────────────────────────────── */
+.art-intro {
+  padding: 0 0 1.6rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.art-kicker {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ui);
+}
+
+.art-lead {
+  margin: 0;
+  font-family: var(--art-serif);
+  font-size: 1.04rem;
+  line-height: 1.66;
+  color: var(--text-primary);
+}
+
+.art-lead + .art-lead {
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.art-hint-line {
+  margin: 1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* ── Chronological Story Chapters ──────────────────────────────────────── */
+.art-chapter {
+  padding: 1.85rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.art-chapter-head {
+  margin-bottom: 1.15rem;
+}
+
+.art-chapter-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-bottom: 0.4rem;
+}
+
+.art-chapter-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-ui);
+  flex-shrink: 0;
+}
+
+.art-chapter-title {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.9vw, 1.48rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.art-chapter-story {
+  margin: 0;
+  font-family: var(--art-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.art-subnote {
+  margin: 0.45rem 0 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.art-substory {
+  margin: -0.55rem 0 0.1rem;
+  font-family: var(--art-serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.54;
+  color: var(--text-secondary);
+}
+
+/* ── Proportional Uncropped Gallery Spreads (Sized for Left Panel) ─────── */
+.art-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.art-row {
+  display: grid;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+/* Ch 1: Pencil Colours — 2 hero portraits + 3 character illustrations */
+.art-row-pencil-top {
+  grid-template-columns: 0.78fr 0.83fr;
+}
+
+.art-row-pencil-bottom {
+  grid-template-columns: 0.75fr 0.82fr 0.73fr;
+}
+
+/* Ch 2: Graphite Pencil — matched height diptych */
+.art-row-graphite {
+  grid-template-columns: 1.36fr 1fr;
+}
+
+/* Ch 3: Graphite & Charcoal — matched height cinema frames */
+.art-row-charcoal {
+  grid-template-columns: 1.05fr 1fr;
+}
+
+/* Ch 4: Ballpoint Pen — vertical triptych */
+.art-row-ballpoint {
+  grid-template-columns: 1.03fr 1fr 1fr;
+}
+
+/* Ch 5: Coloured Ball Pens — editorial spotlight beside note */
+.art-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.art-spotlight-label {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.art-spotlight-text {
+  margin: 0;
+  font-family: var(--art-serif);
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* Ch 6: Beyond Paper — matched height diptych */
+.art-row-mediums {
+  grid-template-columns: 0.75fr 1fr;
+}
+
+/* Ch 7: Fine Arts Club — featured friends frame + collective + proportional rows */
+.art-row-club-collective {
+  grid-template-columns: 1fr 1fr;
+}
+
+.art-row-club-a {
+  grid-template-columns: 1fr 1.2fr;
+}
+
+.art-row-club-b {
+  grid-template-columns: 1.33fr 1.33fr 0.81fr;
+}
+
+.art-row-club-c {
+  grid-template-columns: 1fr 1.67fr;
+}
+
+/* ── Artwork Preview Card + Image Download/New-Tab Protection ────────────── */
+.art-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.art-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--art-radius-frame);
+  background: var(--panel-elevated);
+  cursor: pointer;
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: border-color 200ms var(--ease-out), transform 240ms var(--ease-out);
+}
+
+.art-trigger:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.art-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--art-radius-img);
+  background: var(--panel-bg);
+}
+
+/* Prevent direct image targeting for right-click "Save/Open in new tab",
+   long-press save on mobile, and drag-to-tab. */
+.art-media img,
+.cinema-img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.art-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 340ms var(--ease-out);
+}
+
+.art-trigger:hover .art-media img {
+  transform: scale(1.024);
+}
+
+/* Transparent shield above each artwork image so pointer/context hits shield, not <img> */
+.art-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.art-focus-cue {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 10, 10, 0.72);
+  color: #f3eee6;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+  pointer-events: none;
+}
+
+.art-focus-cue svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-trigger:hover .art-focus-cue,
+.art-trigger:focus-visible .art-focus-cue {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.art-caption {
+  margin-top: 0.45rem;
+  padding-inline: 0.15rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* ── Closing & Instagram CTA ───────────────────────────────────────────── */
+.art-outro {
+  padding: 2rem 0 0.75rem;
+}
+
+.art-outro-quote {
+  margin: 0 0 1.15rem;
+  font-family: var(--art-serif);
+  font-style: italic;
+  font-size: 1.16rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.art-insta-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel-elevated);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.art-insta-cta:hover {
+  border-color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.art-insta-icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.art-insta-handle {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* ── Full-Screen Cinema Focus Mode (Watermark ONLY here, bottom-right) ─── */
+.cinema[hidden] {
+  display: none;
+}
+
+.cinema {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #f3eee6;
+  opacity: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.cinema.is-visible {
+  opacity: 1;
+}
+
+.cinema-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 6, 6, 0.99);
+  z-index: 0;
+}
+
+.cinema-bar,
+.cinema-stage,
+.cinema-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.cinema-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1rem, 3vw, 2rem);
+}
+
+.cinema-status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.cinema-counter {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: rgba(243, 238, 230, 0.72);
+  white-space: nowrap;
+}
+
+.cinema-chapter {
+  font-size: 0.9rem;
+  color: rgba(243, 238, 230, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cinema-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3eee6;
+  font-size: 0.84rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.cinema-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.cinema-close svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.cinema-stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  padding: 0 clamp(0.75rem, 2.5vw, 1.75rem);
+  min-height: 0;
+}
+
+.cinema-nav {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3eee6;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.cinema-nav:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.36);
+  transform: scale(1.04);
+}
+
+.cinema-nav svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cinema-figure {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.cinema-frame {
+  position: relative;
+  display: inline-flex;
+  line-height: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+.cinema-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(calc(100vw - 160px), 1180px);
+  max-height: calc(100dvh - 150px);
+  object-fit: contain;
+  transition: opacity 180ms var(--ease-out);
+}
+
+.cinema-img.is-swapping {
+  opacity: 0.86;
+}
+
+.cinema-watermark {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.78);
+  pointer-events: none;
+  user-select: none;
+}
+
+.cinema-foot {
+  min-height: 54px;
+  padding: 0.65rem clamp(1rem, 3vw, 2rem) 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.cinema-caption {
+  margin: 0;
+  font-size: 0.94rem;
+  color: rgba(243, 238, 230, 0.92);
+}
+
+.cinema-hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(243, 238, 230, 0.45);
+  letter-spacing: 0.04em;
+}
+
+/* ── Responsive Adjustments ────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .art-row-pencil-top,
+  .art-row-pencil-bottom,
+  .art-row-graphite,
+  .art-row-charcoal,
+  .art-row-ballpoint,
+  .art-row-mediums,
+  .art-row-club-collective,
+  .art-row-club-a,
+  .art-row-club-b,
+  .art-row-club-c,
+  .art-spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .cinema-stage {
+    grid-template-columns: 1fr;
+    padding: 0 0.75rem;
+  }
+
+  .cinema-img {
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - 210px);
+  }
+
+  .cinema-nav {
+    position: fixed;
+    bottom: 14px;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    background: rgba(20, 18, 16, 0.88);
+  }
+
+  .cinema-nav-prev {
+    left: 16px;
+  }
+
+  .cinema-nav-next {
+    right: 16px;
+  }
+
+  .cinema-foot {
+    padding-bottom: 4.2rem;
+  }
+
+  .cinema-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-trigger,
+  .art-media img,
+  .art-focus-cue,
+  .art-insta-cta,
+  .cinema,
+  .cinema-img,
+  .cinema-nav {
+    transition: none;
+  }
+
+  .art-trigger:hover,
+  .art-trigger:hover .art-media img,
+  .art-insta-cta:hover,
+  .cinema-nav:hover {
+    transform: none;
+  }
+}

@@ -30,7 +30,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Aditya Kumar Verma — Split-screen portfolio featuring Namaste, Run with the Wind, Running, and Art."
+      content="Aditya Kumar Verma — Split-screen portfolio featuring Namaste, Art, Running, and Run with the Wind."
     />
 
     <!-- Twitter -->
@@ -73,6 +73,7 @@
 
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/home.css" />
+    <link rel="stylesheet" href="/assets/css/art-diary.css" />
 
     <script type="application/ld+json">
       {
@@ -135,8 +136,9 @@
                   <dt class="info-label">Info</dt>
                   <dd class="info-value">
                     <p>
-                      Full-stack engineer at Verisk, building claims software with Angular, .NET
-                      and AWS. I run, and I'm building a Wear OS tracker for it.
+                      Software engineer at Verisk by day. Beyond work, I spend my time chasing
+                      distance on early-morning roads, filling sketchbook pages, travelling to new
+                      places, and tinkering on personal side projects.
                     </p>
                     <figure class="info-portrait">
                       <picture>
@@ -216,90 +218,924 @@
               </dl>
             </article>
 
-            <!-- 02 PROJECT: RUN WITH THE WIND -->
+            <!-- 02 HOBBY: ART -->
             <article
-              id="run-with-the-wind"
+              id="art"
               class="section-article"
-              data-category="Project"
-              data-title="Run with the Wind"
-              data-focus="50% 56%"
-              data-tone="#24140e"
+              data-category="Hobby"
+              data-title="Art"
+              data-focus="50% 48%"
+              data-tone="#1b1815"
             >
               <figure class="section-media">
                 <picture>
                   <source
                     type="image/webp"
-                    srcset="/assets/img/sections/run-with-the-wind-sm.webp 720w, /assets/img/sections/run-with-the-wind.webp 896w"
-                    sizes="(min-width: 900px) 52vw, 100vw"
+                    srcset="/assets/img/sections/art-sm.webp 960w, /assets/img/sections/art.webp 1600w"
+                    sizes="(min-width: 900px) 58vw, 100vw"
                   />
                   <img
-                    src="/assets/img/sections/run-with-the-wind.webp"
-                    width="896"
-                    height="1200"
+                    src="/assets/img/sections/art.webp"
+                    width="1600"
+                    height="1148"
                     loading="lazy"
                     fetchpriority="low"
                     decoding="async"
-                    alt="First-person view of a runner on a red track checking the Run with the Wind GPS route on a phone while wearing the Wear OS companion watch"
+                    alt="Graphite and charcoal sketchbook study of a classic cinema frame from Boot Polish (1954)"
                   />
                 </picture>
               </figure>
 
-              <h2 class="info-heading" tabindex="-1">Run with the Wind</h2>
+              <h2 class="info-heading" tabindex="-1">Art</h2>
 
-              <dl class="info-list">
-                <div class="info-row">
-                  <dt class="info-label">Info</dt>
-                  <dd class="info-value">
-                    <p>
-                      A Wear OS run tracker with a phone companion. It records GPS, heart rate and
-                      pace on the watch and syncs to the phone automatically. Strava upload is
-                      next.
+              <div class="art-diary">
+                <div class="art-intro">
+                  <p class="art-kicker">Art Diary · Sketchbook &amp; Memories</p>
+                  <p class="art-lead">
+                    Hi — here I’m sharing some of my artworks I’m proud of. I’ve been making things
+                    from an early age, and these are the pieces from the last few years.
+                  </p>
+                  <p class="art-lead">
+                    I’m not a regular artist, just someone who tries to finish a few pieces each
+                    year and sneak in simple sketches once in a while.
+                  </p>
+                  <p class="art-hint-line">26 pieces · Select any work to open Focus Mode</p>
+                </div>
+
+                <!-- 01 · PENCIL COLOURS -->
+                <section class="art-chapter" aria-labelledby="ch-pencil">
+                  <header class="art-chapter-head">
+                    <div class="art-chapter-label">
+                      <span class="art-chapter-num" aria-hidden="true">01</span>
+                      <h3 id="ch-pencil" class="art-chapter-title">Pencil Colours</h3>
+                    </div>
+                    <p class="art-chapter-story">
+                      Where it started — school notebooks and early college days, layering colour
+                      pencil until portraits and favourite characters came off the page.
                     </p>
-                  </dd>
-                </div>
+                  </header>
 
-                <div class="info-row">
-                  <dt class="info-label">Year</dt>
-                  <dd class="info-value">2026</dd>
-                </div>
+                  <div class="art-stack">
+                    <div class="art-row art-row-pencil-top">
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/pencil-puppy.webp"
+                          data-chapter="01 · Pencil Colours"
+                          aria-label="Open Pencil Colours artwork: smiling brown puppy portrait in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/pencil-puppy.webp"
+                              width="593"
+                              height="760"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Coloured pencil portrait of a smiling brown puppy wearing a yellow collar with a small bell"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                      </figure>
 
-                <div class="info-row">
-                  <dt class="info-label">Platform</dt>
-                  <dd class="info-value">Wear OS, Android</dd>
-                </div>
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/pencil-iron-spider.webp"
+                          data-chapter="01 · Pencil Colours"
+                          aria-label="Open Pencil Colours artwork: Iron Spider portrait in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/pencil-iron-spider.webp"
+                              width="629"
+                              height="760"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Coloured pencil drawing of the Iron Spider suit with glowing blue eyes against a dark background"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                      </figure>
+                    </div>
 
-                <div class="info-row">
-                  <dt class="info-label">Stack</dt>
-                  <dd class="info-value">Kotlin, Jetpack Compose, Health Services, Room</dd>
-                </div>
+                    <div class="art-row art-row-pencil-bottom">
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/pencil-connor.webp"
+                          data-chapter="01 · Pencil Colours"
+                          aria-label="Open Pencil Colours artwork: Assassin's Creed Connor illustration in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/pencil-connor.webp"
+                              width="572"
+                              height="760"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Coloured pencil illustration of Connor from Assassin's Creed III holding a tomahawk"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                      </figure>
 
-                <div class="info-row">
-                  <dt class="info-label">Status</dt>
-                  <dd class="info-value">In development, personal project</dd>
-                </div>
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/pencil-spiderman-venom.webp"
+                          data-chapter="01 · Pencil Colours"
+                          aria-label="Open Pencil Colours artwork: Spider-Man and Venom drawing in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/pencil-spiderman-venom.webp"
+                              width="624"
+                              height="760"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Coloured pencil illustration of Spider-Man facing Venom in a dynamic clash"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                      </figure>
 
-                <div class="info-row">
-                  <dt class="info-label">Link</dt>
-                  <dd class="info-value">
-                    <a class="action-pill" href="/runwiththewind/">
-                      <picture>
-                        <source srcset="/assets/img/run-with-the-wind-logo.webp" type="image/webp" />
-                        <img
-                          class="action-pill-icon"
-                          src="/assets/img/run-with-the-wind-logo.png"
-                          width="24"
-                          height="24"
-                          decoding="async"
-                          alt=""
-                          aria-hidden="true"
-                        />
-                      </picture>
-                      <span>Project page</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </dd>
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/pencil-nathan-drake.webp"
+                          data-chapter="01 · Pencil Colours"
+                          aria-label="Open Pencil Colours artwork: Nathan Drake character drawing in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/pencil-nathan-drake.webp"
+                              width="557"
+                              height="760"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Coloured pencil character study of Nathan Drake from Uncharted 4"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                      </figure>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 02 · GRAPHITE PENCIL -->
+                <section class="art-chapter" aria-labelledby="ch-graphite">
+                  <header class="art-chapter-head">
+                    <div class="art-chapter-label">
+                      <span class="art-chapter-num" aria-hidden="true">02</span>
+                      <h3 id="ch-graphite" class="art-chapter-title">Graphite Pencil</h3>
+                    </div>
+                    <p class="art-chapter-story">
+                      Later in college I leaned into graphite — trading bright pigment for quiet
+                      shading, soft skin tones, and depth.
+                    </p>
+                  </header>
+
+                  <div class="art-row art-row-graphite">
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/graphite-child.webp"
+                        data-chapter="02 · Graphite Pencil"
+                        aria-label="Open Graphite Pencil artwork: expressive portrait of a child in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/graphite-child.webp"
+                            width="619"
+                            height="760"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Graphite pencil portrait of a young child resting their head on an arm"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                    </figure>
+
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/graphite-ganesha.webp"
+                        data-chapter="02 · Graphite Pencil"
+                        aria-label="Open Graphite Pencil artwork: Lord Ganesha portrait in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/graphite-ganesha.webp"
+                            width="454"
+                            height="760"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Graphite pencil drawing of Lord Ganesha with delicate warm crimson accents"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                    </figure>
+                  </div>
+                </section>
+
+                <!-- 03 · GRAPHITE & CHARCOAL -->
+                <section class="art-chapter" aria-labelledby="ch-charcoal">
+                  <header class="art-chapter-head">
+                    <div class="art-chapter-label">
+                      <span class="art-chapter-num" aria-hidden="true">03</span>
+                      <h3 id="ch-charcoal" class="art-chapter-title">Graphite &amp; Charcoal</h3>
+                    </div>
+                    <p class="art-chapter-story">
+                      Final year, right after placements — blending graphite with rich charcoal to
+                      recreate timeless frames from classic Hindi cinema.
+                    </p>
+                  </header>
+
+                  <div class="art-row art-row-charcoal">
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/charcoal-boot-polish.webp"
+                        data-chapter="03 · Graphite & Charcoal"
+                        data-caption="Boot Polish (1954)"
+                        aria-label="Open Charcoal artwork: Boot Polish (1954) in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/charcoal-boot-polish.webp"
+                            width="760"
+                            height="545"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Graphite and charcoal sketchbook study of a frame from the 1954 film Boot Polish"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                      <figcaption class="art-caption">Boot Polish (1954)</figcaption>
+                    </figure>
+
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/charcoal-chalti-ka-naam-gaadi.webp"
+                        data-chapter="03 · Graphite & Charcoal"
+                        data-caption="Chalti Ka Naam Gaadi (1958)"
+                        aria-label="Open Charcoal artwork: Chalti Ka Naam Gaadi (1958) in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/charcoal-chalti-ka-naam-gaadi.webp"
+                            width="760"
+                            height="573"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Graphite and charcoal drawing of Madhubala and Kishore Kumar laughing in Chalti Ka Naam Gaadi (1958)"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                      <figcaption class="art-caption">Chalti Ka Naam Gaadi (1958)</figcaption>
+                    </figure>
+                  </div>
+                </section>
+
+                <!-- 04 · BALLPOINT PEN -->
+                <section class="art-chapter" aria-labelledby="ch-ballpoint">
+                  <header class="art-chapter-head">
+                    <div class="art-chapter-label">
+                      <span class="art-chapter-num" aria-hidden="true">04</span>
+                      <h3 id="ch-ballpoint" class="art-chapter-title">Ballpoint Pen</h3>
+                    </div>
+                    <p class="art-chapter-story">
+                      Drawing straight in ink — no eraser, no undo. Every line stays, so you learn
+                      to trust the crosshatching and build shadow patiently.
+                    </p>
+                  </header>
+
+                  <div class="art-row art-row-ballpoint">
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/pen-cloaked-figure.webp"
+                        data-chapter="04 · Ballpoint Pen"
+                        aria-label="Open Ballpoint Pen artwork: cloaked figure ink study in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/pen-cloaked-figure.webp"
+                            width="440"
+                            height="760"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Black ballpoint pen crosshatched sketch of a dark cloaked figure"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                    </figure>
+
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/pen-ellie.webp"
+                        data-chapter="04 · Ballpoint Pen"
+                        data-caption="Ellie from The Last of Us"
+                        aria-label="Open Ballpoint Pen artwork: Ellie from The Last of Us in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/pen-ellie.webp"
+                            width="428"
+                            height="760"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Black ballpoint pen sketchbook drawing of Ellie from The Last of Us with pen resting beside the page"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                      <figcaption class="art-caption">Ellie from The Last of Us</figcaption>
+                    </figure>
+
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/pen-portrait.webp"
+                        data-chapter="04 · Ballpoint Pen"
+                        aria-label="Open Ballpoint Pen artwork: expressive portrait in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/pen-portrait.webp"
+                            width="428"
+                            height="760"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Expressive black ballpoint pen portrait with hands framing the face inside a sketchbook"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                    </figure>
+                  </div>
+                </section>
+
+                <!-- 05 · COLOURED BALL PENS -->
+                <section class="art-chapter" aria-labelledby="ch-coloured-pens">
+                  <header class="art-chapter-head">
+                    <div class="art-chapter-label">
+                      <span class="art-chapter-num" aria-hidden="true">05</span>
+                      <h3 id="ch-coloured-pens" class="art-chapter-title">Coloured Ball Pens</h3>
+                    </div>
+                    <p class="art-chapter-story">
+                      Bringing colour back to ballpoint — tiny pocket-sketchbook scenes built layer
+                      by layer with everyday multi-colour pens.
+                    </p>
+                  </header>
+
+                  <div class="art-spotlight">
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/color-pen-kiki.webp"
+                        data-chapter="05 · Coloured Ball Pens"
+                        data-caption="Kiki's Delivery Service"
+                        aria-label="Open Coloured Ball Pens artwork: Kiki's Delivery Service in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/color-pen-kiki.webp"
+                            width="439"
+                            height="547"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Multi-colour ballpoint pen sketchbook spread of Kiki's Delivery Service with coloured pens placed alongside"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                      <figcaption class="art-caption">Kiki’s Delivery Service</figcaption>
+                    </figure>
+
+                    <div>
+                      <p class="art-spotlight-label">Pocket Sketchbook · Multi-Colour Ink</p>
+                      <p class="art-spotlight-text">
+                        Two multi-colour click pens, one small sketchbook spread, and several days
+                        of patiently layering ink to bring Studio Ghibli skies and sea breeze onto
+                        paper.
+                      </p>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 06 · OTHER MEDIUMS -->
+                <section class="art-chapter" aria-labelledby="ch-mediums">
+                  <header class="art-chapter-head">
+                    <div class="art-chapter-label">
+                      <span class="art-chapter-num" aria-hidden="true">06</span>
+                      <h3 id="ch-mediums" class="art-chapter-title">Beyond Paper</h3>
+                    </div>
+                    <p class="art-chapter-story">
+                      Stepping away from the sketchbook now and then to try something tactile —
+                      sculpting with clay and painting onto fabric.
+                    </p>
+                  </header>
+
+                  <div class="art-row art-row-mediums">
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/medium-clay-ganesha.webp"
+                        data-chapter="06 · Beyond Paper"
+                        data-caption="Clay & soil modeling"
+                        aria-label="Open Beyond Paper artwork: Clay and soil modeling of Lord Ganesha in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/medium-clay-ganesha.webp"
+                            width="428"
+                            height="760"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Hand-sculpted clay and soil idol of Lord Ganesha playing the flute"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                      <figcaption class="art-caption">Clay &amp; soil modeling</figcaption>
+                    </figure>
+
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/medium-tote-bag.webp"
+                        data-chapter="06 · Beyond Paper"
+                        data-caption="Tote bag painting"
+                        aria-label="Open Beyond Paper artwork: Hand-painted canvas tote bag in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/medium-tote-bag.webp"
+                            width="570"
+                            height="760"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Hand-painted canvas tote bag showing a girl standing in a breezy wildflower meadow"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                      <figcaption class="art-caption">Tote bag painting</figcaption>
+                    </figure>
+                  </div>
+                </section>
+
+                <!-- 07 · FINE ARTS CLUB -->
+                <section class="art-chapter" aria-labelledby="ch-club">
+                  <header class="art-chapter-head">
+                    <div class="art-chapter-label">
+                      <span class="art-chapter-num" aria-hidden="true">07</span>
+                      <h3 id="ch-club" class="art-chapter-title">Fine Arts Club</h3>
+                    </div>
+                    <p class="art-chapter-story">
+                      Joined as a member in college and grew into Secretary of the Fine Arts Club
+                      (2022–23) — making good friends along the way, learning from seniors, helping
+                      juniors, and leading murals, exhibitions, and campus workshops together.
+                    </p>
+                  </header>
+
+                  <div class="art-stack">
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/club-friends.webp"
+                        data-chapter="07 · Fine Arts Club"
+                        data-caption="Good friends made along the way"
+                        aria-label="Open Fine Arts Club photo: college friends silhouetted at dusk in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/club-friends.webp"
+                            width="760"
+                            height="570"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Six college friends from the Fine Arts Club sitting together on a rocky ridge at dusk"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                      <figcaption class="art-caption">Good friends made along the way</figcaption>
+                    </figure>
+
+                    <p class="art-subnote">The Artist Collective</p>
+                    <p class="art-substory">
+                      The people who helped me along this journey — seniors, batchmates, and
+                      juniors who made every mural, exhibition, and late-night session possible.
+                    </p>
+
+                    <div class="art-row art-row-club-collective">
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/club-collective-outdoor.webp"
+                          data-chapter="07 · Fine Arts Club"
+                          data-caption="The Fine Arts Club crew"
+                          aria-label="Open Fine Arts Club photo: The Fine Arts Club crew outdoors in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/club-collective-outdoor.webp"
+                              width="760"
+                              height="572"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Members of the college Fine Arts Club sitting together along an outdoor bench"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                        <figcaption class="art-caption">The Fine Arts Club crew</figcaption>
+                      </figure>
+
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/club-collective-indoor.webp"
+                          data-chapter="07 · Fine Arts Club"
+                          data-caption="Together after a club outing"
+                          aria-label="Open Fine Arts Club photo: Fine Arts Club group seated together indoors in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/club-collective-indoor.webp"
+                              width="760"
+                              height="572"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Group photo of the college Fine Arts Club members seated together indoors"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                        <figcaption class="art-caption">Together after a club outing</figcaption>
+                      </figure>
+                    </div>
+
+                    <p class="art-subnote">Murals &amp; Exhibitions</p>
+
+                    <figure class="art-card">
+                      <button
+                        type="button"
+                        class="art-trigger"
+                        data-full="/assets/img/art/full/club-oac-eyes.webp"
+                        data-chapter="07 · Fine Arts Club"
+                        data-caption="OAC wall painting — eyes mural"
+                        aria-label="Open Fine Arts Club photo: OAC wall painting eyes mural closeup in Focus Mode"
+                      >
+                        <div class="art-media">
+                          <img
+                            src="/assets/img/art/thumbs/club-oac-eyes.webp"
+                            width="760"
+                            height="350"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                            alt="Full front view of the OAC canteen wall mural featuring vibrant colourful eyes and the Fine Arts Club logo"
+                          />
+                          <span class="art-shield" aria-hidden="true"></span>
+                          <span class="art-focus-cue" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                          </span>
+                        </div>
+                      </button>
+                      <figcaption class="art-caption">OAC wall painting — eyes mural</figcaption>
+                    </figure>
+
+                    <div class="art-row art-row-club-a">
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/club-oac-wall.webp"
+                          data-chapter="07 · Fine Arts Club"
+                          data-caption="OAC wall painting"
+                          aria-label="Open Fine Arts Club photo: OAC wall painting corner view in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/club-oac-wall.webp"
+                              width="760"
+                              height="543"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Corner view of the painted OAC room showing the colourful eyes mural alongside golden painted birds and the artist credits board"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                        <figcaption class="art-caption">OAC wall painting</figcaption>
+                      </figure>
+
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/club-oac-team.webp"
+                          data-chapter="07 · Fine Arts Club"
+                          data-caption="OAC wall painting — with the team"
+                          aria-label="Open Fine Arts Club photo: OAC wall painting with the team in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/club-oac-team.webp"
+                              width="760"
+                              height="454"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Fine Arts Club team posing together in front of the completed OAC wall painting"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                        <figcaption class="art-caption">OAC wall painting — with the team</figcaption>
+                      </figure>
+                    </div>
+
+                    <div class="art-row art-row-club-b">
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/club-exhibition.webp"
+                          data-chapter="07 · Fine Arts Club"
+                          data-caption="Art exhibition"
+                          aria-label="Open Fine Arts Club photo: Campus art exhibition in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/club-exhibition.webp"
+                              width="760"
+                              height="570"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Evening campus art exhibition lit up under the gazebo with banners and student illustrations"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                        <figcaption class="art-caption">Art exhibition</figcaption>
+                      </figure>
+
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/club-inauguration.webp"
+                          data-chapter="07 · Fine Arts Club"
+                          data-caption="Art exhibition inauguration"
+                          aria-label="Open Fine Arts Club photo: Art exhibition inauguration in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/club-inauguration.webp"
+                              width="760"
+                              height="572"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Ribbon-cutting inauguration of the college Fine Arts Club exhibition"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                        <figcaption class="art-caption">Art exhibition inauguration</figcaption>
+                      </figure>
+
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/club-saraswati-mural.webp"
+                          data-chapter="07 · Fine Arts Club"
+                          data-caption="Goddess Saraswati wall painting"
+                          aria-label="Open Fine Arts Club photo: Goddess Saraswati wall painting in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/club-saraswati-mural.webp"
+                              width="570"
+                              height="760"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Large painted wall mural of Goddess Saraswati seated on a white lotus"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                        <figcaption class="art-caption">Goddess Saraswati wall painting</figcaption>
+                      </figure>
+                    </div>
+
+                    <p class="art-subnote">Workshops Co-Organised</p>
+
+                    <div class="art-row art-row-club-c">
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/club-canvas-workshop.webp"
+                          data-chapter="07 · Fine Arts Club"
+                          data-caption="Canvas painting workshop"
+                          aria-label="Open Fine Arts Club photo: Canvas painting workshop in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/club-canvas-workshop.webp"
+                              width="760"
+                              height="570"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Group photo of participants holding their finished pieces after the outdoor canvas painting workshop"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                        <figcaption class="art-caption">Canvas painting workshop</figcaption>
+                      </figure>
+
+                      <figure class="art-card">
+                        <button
+                          type="button"
+                          class="art-trigger"
+                          data-full="/assets/img/art/full/club-sketching-workshop.webp"
+                          data-chapter="07 · Fine Arts Club"
+                          data-caption="Sketching workshop"
+                          aria-label="Open Fine Arts Club photo: Sketching workshop in Focus Mode"
+                        >
+                          <div class="art-media">
+                            <img
+                              src="/assets/img/art/thumbs/club-sketching-workshop.webp"
+                              width="760"
+                              height="342"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              alt="Participants showing their completed sketches at the college sketching workshop"
+                            />
+                            <span class="art-shield" aria-hidden="true"></span>
+                            <span class="art-focus-cue" aria-hidden="true">
+                              <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5L7 9" /></svg>
+                            </span>
+                          </div>
+                        </button>
+                        <figcaption class="art-caption">Sketching workshop</figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- CLOSING & INSTAGRAM -->
+                <div class="art-outro">
+                  <p class="art-outro-quote">Still sketching whenever life slows down.</p>
+                  <a
+                    class="art-insta-cta"
+                    href="https://www.instagram.com/adi.draw.s/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg class="art-insta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5" />
+                      <circle cx="12" cy="12" r="4.25" />
+                      <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>Follow the journey</span>
+                    <span class="art-insta-handle">@adi.draw.s</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
-              </dl>
+              </div>
             </article>
 
             <!-- 03 HOBBY: RUNNING -->
@@ -412,6 +1248,10 @@
                       <span>NMDC Hyderabad Half Marathon · Debut HM</span>
                     </div>
                     <div class="info-entry">
+                      <span class="info-entry-meta">Feb 2025 · 1:43:24</span>
+                      <span>Club Run Half Marathon · Injured</span>
+                    </div>
+                    <div class="info-entry">
                       <span class="info-entry-meta">Aug 2024 · 40:09</span>
                       <span>NMDC Hyderabad 10K · Top Performer</span>
                     </div>
@@ -427,11 +1267,11 @@
                   <dd class="info-value">
                     <ul class="run-metrics">
                       <li>
-                        <span class="run-metric-val">3,790+ km</span>
+                        <span class="run-metric-val">4,610+ km</span>
                         <span class="run-metric-key">Distance logged</span>
                       </li>
                       <li>
-                        <span class="run-metric-val">635+</span>
+                        <span class="run-metric-val">652+</span>
                         <span class="run-metric-key">Runs logged</span>
                       </li>
                       <li>
@@ -456,13 +1296,17 @@
 
                 <div class="info-row">
                   <dt class="info-label">Elsewhere</dt>
-                  <dd class="info-value ext-links">
+                  <dd class="info-value">
                     <a
-                      class="ext-link"
+                      class="action-pill action-pill-strava"
                       href="https://www.strava.com/athletes/106302606"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
+                      <svg class="action-pill-svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M10.42 0L3.68 13.83h4.15l2.59-5.11 2.59 5.11h4.15L10.42 0z" />
+                        <path fill="currentColor" opacity="0.55" d="M15.39 17.94l-2.09-4.11h-3.07L15.39 24l5.15-10.17h-3.07l-2.08 4.11z" />
+                      </svg>
                       <span>Strava</span>
                       <span aria-hidden="true">↗</span>
                     </a>
@@ -471,47 +1315,88 @@
               </dl>
             </article>
 
-            <!-- 04 HOBBY: ART -->
+            <!-- 04 PROJECT: RUN WITH THE WIND -->
             <article
-              id="art"
+              id="run-with-the-wind"
               class="section-article"
-              data-category="Hobby"
-              data-title="Art"
-              data-focus="50% 50%"
-              data-tone="#151726"
+              data-category="Project"
+              data-title="Run with the Wind"
+              data-focus="50% 56%"
+              data-tone="#24140e"
             >
               <figure class="section-media">
                 <picture>
                   <source
                     type="image/webp"
-                    srcset="/assets/img/sections/art-sm.webp 960w, /assets/img/sections/art.webp 1600w"
-                    sizes="(min-width: 900px) 58vw, 100vw"
+                    srcset="/assets/img/sections/run-with-the-wind-sm.webp 720w, /assets/img/sections/run-with-the-wind.webp 896w"
+                    sizes="(min-width: 900px) 52vw, 100vw"
                   />
                   <img
-                    src="/assets/img/sections/art.webp"
-                    width="1600"
+                    src="/assets/img/sections/run-with-the-wind.webp"
+                    width="896"
                     height="1200"
                     loading="lazy"
                     fetchpriority="low"
                     decoding="async"
-                    alt="Atmospheric indigo-slate backdrop for the Art section"
+                    alt="First-person view of a runner on a red track checking the Run with the Wind GPS route on a phone while wearing the Wear OS companion watch"
                   />
                 </picture>
               </figure>
 
-              <h2 class="info-heading" tabindex="-1">Art</h2>
+              <h2 class="info-heading" tabindex="-1">Run with the Wind</h2>
 
               <dl class="info-list">
                 <div class="info-row">
                   <dt class="info-label">Info</dt>
                   <dd class="info-value">
-                    <p>Secretary of the Fine Arts Club, 2022–23.</p>
+                    <p>
+                      A Wear OS run tracker with a phone companion. It records GPS, heart rate and
+                      pace on the watch, syncs to the phone automatically, and supports one-tap
+                      Strava upload.
+                    </p>
                   </dd>
                 </div>
 
-                <div class="info-row" data-placeholder="art-info" hidden>
-                  <dt class="info-label">Notes</dt>
-                  <dd class="info-value">[[ART_INFO]]</dd>
+                <div class="info-row">
+                  <dt class="info-label">Year</dt>
+                  <dd class="info-value">2026</dd>
+                </div>
+
+                <div class="info-row">
+                  <dt class="info-label">Platform</dt>
+                  <dd class="info-value">Wear OS, Android</dd>
+                </div>
+
+                <div class="info-row">
+                  <dt class="info-label">Stack</dt>
+                  <dd class="info-value">Kotlin, Jetpack Compose, Health Services, Room</dd>
+                </div>
+
+                <div class="info-row">
+                  <dt class="info-label">Status</dt>
+                  <dd class="info-value">In development, personal project</dd>
+                </div>
+
+                <div class="info-row">
+                  <dt class="info-label">Link</dt>
+                  <dd class="info-value">
+                    <span class="action-pill is-disabled" aria-disabled="true">
+                      <picture>
+                        <source srcset="/assets/img/run-with-the-wind-logo.webp" type="image/webp" />
+                        <img
+                          class="action-pill-icon"
+                          src="/assets/img/run-with-the-wind-logo.png"
+                          width="24"
+                          height="24"
+                          decoding="async"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </picture>
+                      <span>Project page</span>
+                    </span>
+                    <p class="info-note">Still being built and refined — check back later.</p>
+                  </dd>
                 </div>
               </dl>
             </article>
@@ -608,6 +1493,75 @@
         <span id="state-hint" class="stage-hint" aria-hidden="true">Scroll to browse</span>
       </section>
     </main>
+
+    <!-- CINEMA / FOCUS MODE LIGHTBOX (watermark appears ONLY here, at bottom-right of image) -->
+    <div
+      id="cinema"
+      class="cinema"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Artwork focus mode"
+      hidden
+    >
+      <div id="cinema-backdrop" class="cinema-backdrop"></div>
+
+      <div class="cinema-bar">
+        <div class="cinema-status">
+          <span id="cinema-counter" class="cinema-counter">01 / 26</span>
+          <span id="cinema-chapter" class="cinema-chapter"></span>
+        </div>
+        <button type="button" id="cinema-close" class="cinema-close" aria-label="Close focus mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+          </svg>
+          <span>Close</span>
+        </button>
+      </div>
+
+      <div class="cinema-stage">
+        <button
+          type="button"
+          id="cinema-prev"
+          class="cinema-nav cinema-nav-prev"
+          aria-label="Previous artwork"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M12.5 4.5L7 10l5.5 5.5" />
+          </svg>
+        </button>
+
+        <figure class="cinema-figure">
+          <div class="cinema-frame">
+            <img
+              id="cinema-img"
+              class="cinema-img"
+              src=""
+              alt=""
+              decoding="async"
+              draggable="false"
+            />
+            <span class="art-shield" aria-hidden="true"></span>
+            <span class="cinema-watermark" aria-hidden="true">@adi.draw.s</span>
+          </div>
+        </figure>
+
+        <button
+          type="button"
+          id="cinema-next"
+          class="cinema-nav cinema-nav-next"
+          aria-label="Next artwork"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M7.5 4.5L13 10l-5.5 5.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="cinema-foot">
+        <p id="cinema-caption" class="cinema-caption" hidden></p>
+        <p class="cinema-hint">Use ← → keys or swipe · Esc to close</p>
+      </div>
+    </div>
 
     <script type="module" src="/assets/js/main.js"></script>
   </body>

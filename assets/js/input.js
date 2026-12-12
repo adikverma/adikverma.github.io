@@ -57,6 +57,7 @@ export function initInput({ rightPanel: rp, leftScroll: ls, store, shell, compac
   }, { passive: true });
 
   on(document, 'keydown', (e) => {
+    if (document.documentElement.classList.contains('cinema-open')) return;
     const el = document.activeElement, tag = el?.tagName || '', k = e.key;
     if ((el && ls.contains(el)) || /INPUT|TEXTAREA|SELECT/.test(tag)) return;
     if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !/BUTTON|A/.test(tag))) { e.preventDefault(); trigger(1); }

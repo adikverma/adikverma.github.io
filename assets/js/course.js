@@ -40,8 +40,8 @@ export function createCourseController(layer, sections) {
       s.x += s.v; if (s.x - s.l > w + 10) { s.x = -s.l; s.y = R() * h; }
       c.beginPath(); c.moveTo(s.x - s.l, s.y); c.quadraticCurveTo(s.x - s.l * .5, s.y + sin(t + s.p) * 4, s.x, s.y); c.stroke();
     }
-    if (!nl) nl = now + 700 + R() * 1400;
-    if (now >= nl) { if (lv.length < 2) lv.push(mkL()); nl = now + (lv.length < 2 && R() < .3 ? 350 + R() * 1e3 : 2200 + R() * 4e3); }
+    if (!nl) nl = now + 500 + R() * 1000;
+    if (now >= nl) { if (lv.length < 3) lv.push(mkL()); nl = now + (lv.length < 3 && R() < .35 ? 300 + R() * 850 : 1500 + R() * 2700); }
     c.fillStyle = lInk;
     for (let i = lv.length - 1; i >= 0; i--) {
       const f = lv[i], S = f.s; f.t += dt;

@@ -379,6 +379,21 @@ html:not(.js) .section-media img {
   display: block;
 }
 
+.action-pill-svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.action-pill-strava {
+  padding: 0 1.15rem;
+}
+
+.action-pill-strava .action-pill-svg {
+  color: #fc4c02;
+}
+
 .action-pill:hover {
   border-color: var(--text-primary);
   transform: translateY(-1px);
@@ -386,6 +401,27 @@ html:not(.js) .section-media img {
 
 .action-pill:active {
   transform: translateY(0);
+}
+
+.action-pill.is-disabled {
+  opacity: 0.58;
+  border-color: var(--border);
+  cursor: default;
+  user-select: none;
+  pointer-events: none;
+}
+
+.action-pill.is-disabled:hover,
+.action-pill.is-disabled:active {
+  border-color: var(--border);
+  transform: none;
+}
+
+.info-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
 /* =========================================================================
