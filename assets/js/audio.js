@@ -10,11 +10,11 @@ export function initAudio() {
   if (!btn || !label || !audio) return;
 
   let fadeRaf = 0;
-  let playing = false;
   let starting = false;
-  let wantsPlay = true;
   let pausedByHidden = false;
-  let unlockArmed = false;
+  // Explicit 3-state UI: 'idle' ("Sound"), 'playing' ("Playing"), 'muted' ("Muted").
+  // Only #audio-toggle controls playback; scrolling or other interactions never trigger audio.
+  let state = 'idle';
 
   const readSaved = () => {
     try {
@@ -61,21 +61,13 @@ export function initAudio() {
   };
 
   const syncUI = () => {
-    btn.classList.toggle('is-playing', playing);
-    btn.classList.toggle('is-enabled', wantsPlay);
-    btn.setAttribute('aria-pressed', String(wantsPlay));
-    btn.setAttribute('aria-label', playing ? 'Pause ambient audio' : 'Play ambient audio');
-    label.textContent = playing ? 'Playing' : wantsPlay ? 'Sound' : 'Muted';
-  };
-
-  const disarmUnlock = () => {
-    if (!unlockArmed) return;
-    unlockArmed = false;
-    window.removeEventListener('pointerdown', handleFirstGesture, true);
-    window.removeEventListener('touchstart', handleFirstGesture, true);
-    window.removeEventListener('touchend', handleFirstGesture, true);
-    window.removeEventListener('click', handleFirstGesture, true);
-    window.removeEventListener('keydown', handleFirstGesture, true);
+    const isPlaying = state === 'playing';
+    const isMuted = state === 'muted';
+    btn.classList.toggle('is-playing', isPlaying);
+    btn.classList.toggle('is-enabled', !isMuted);
+    btn.setAttribute('aria-pressed', String(isPlaying));
+    btn.setAttribute('aria-label', isPlaying ? 'Mute ambient audio' : 'Play ambient audio');
+    label.textContent = isPlaying ? 'Playing' : isMuted ? 'Muted' : 'Sound';
   };
 
   const startPlayback = async () => {
@@ -86,13 +78,12 @@ export function initAudio() {
     audio.volume = 0;
     try {
       await audio.play();
-      playing = true;
-      disarmUnlock();
+      state = 'playing';
       syncUI();
       fadeTo(TARGET_VOLUME, FADE_IN_MS);
       return true;
     } catch {
-      playing = false;
+      state = 'idle';
       syncUI();
       return false;
     } finally {
@@ -101,88 +92,60 @@ export function initAudio() {
   };
 
   const stopPlayback = () => {
-    playing = false;
+    state = 'muted';
     syncUI();
     if (audio.paused) {
       cancelFade();
       return;
     }
     fadeTo(0, FADE_OUT_MS, () => {
-      if (!playing) audio.pause();
+      if (state !== 'playing') audio.pause();
     });
-  };
-
-  function handleFirstGesture(event) {
-    if (!wantsPlay || playing) {
-      disarmUnlock();
-      return;
-    }
-    // Let the toggle button handle its own click directly without double-toggling.
-    if (event.target instanceof Element && event.target.closest('#audio-toggle')) {
-      disarmUnlock();
-      return;
-    }
-    startPlayback().then((ok) => {
-      if (ok) disarmUnlock();
-    });
-  }
-
-  const armUnlock = () => {
-    if (unlockArmed) return;
-    unlockArmed = true;
-    window.addEventListener('pointerdown', handleFirstGesture, { capture: true, passive: true });
-    window.addEventListener('touchstart', handleFirstGesture, { capture: true, passive: true });
-    window.addEventListener('touchend', handleFirstGesture, { capture: true, passive: true });
-    window.addEventListener('click', handleFirstGesture, { capture: true, passive: true });
-    window.addEventListener('keydown', handleFirstGesture, { capture: true, passive: true });
   };
 
   btn.addEventListener('click', () => {
-    disarmUnlock();
-    if (playing) {
-      wantsPlay = false;
-      pausedByHidden = false;
+    pausedByHidden = false;
+    if (state === 'playing') {
       writeSaved('off');
       stopPlayback();
     } else {
-      wantsPlay = true;
-      pausedByHidden = false;
       writeSaved('on');
       startPlayback();
     }
   });
 
   audio.addEventListener('pause', () => {
-    if (playing && !pausedByHidden && audio.volume > 0.01) {
-      playing = false;
+    if (state === 'playing' && !pausedByHidden && audio.volume > 0.01) {
+      state = 'idle';
       syncUI();
     }
   });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      if (playing) {
+      if (state === 'playing') {
         pausedByHidden = true;
         cancelFade();
         audio.pause();
       }
-    } else if (pausedByHidden && wantsPlay) {
+    } else if (pausedByHidden) {
       pausedByHidden = false;
       startPlayback();
     }
   });
 
-  // Sound is ON by default unless the visitor explicitly muted it.
-  // Attempts immediate playback; if the browser blocks autoplay, unlocks on first interaction.
-  if (readSaved() === 'off') {
-    wantsPlay = false;
+  const saved = readSaved();
+  if (saved === 'off') {
+    state = 'muted';
     audio.pause();
     syncUI();
-  } else {
-    wantsPlay = true;
+  } else if (saved === 'on') {
+    state = 'idle';
     syncUI();
-    startPlayback().then((ok) => {
-      if (!ok && wantsPlay) armUnlock();
-    });
+    startPlayback();
+  } else {
+    state = 'idle';
+    audio.pause();
+    syncUI();
   }
 }
