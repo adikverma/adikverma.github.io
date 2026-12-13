@@ -11,6 +11,7 @@ export function initAudio() {
 
   let fadeRaf = 0;
   let playing = false;
+  let starting = false;
   let wantsPlay = true;
   let pausedByHidden = false;
   let unlockArmed = false;
@@ -71,12 +72,15 @@ export function initAudio() {
     if (!unlockArmed) return;
     unlockArmed = false;
     window.removeEventListener('pointerdown', handleFirstGesture, true);
+    window.removeEventListener('touchstart', handleFirstGesture, true);
     window.removeEventListener('touchend', handleFirstGesture, true);
     window.removeEventListener('click', handleFirstGesture, true);
     window.removeEventListener('keydown', handleFirstGesture, true);
   };
 
   const startPlayback = async () => {
+    if (starting) return false;
+    starting = true;
     cancelFade();
     audio.muted = false;
     audio.volume = 0;
@@ -91,6 +95,8 @@ export function initAudio() {
       playing = false;
       syncUI();
       return false;
+    } finally {
+      starting = false;
     }
   };
 
@@ -125,6 +131,7 @@ export function initAudio() {
     if (unlockArmed) return;
     unlockArmed = true;
     window.addEventListener('pointerdown', handleFirstGesture, { capture: true, passive: true });
+    window.addEventListener('touchstart', handleFirstGesture, { capture: true, passive: true });
     window.addEventListener('touchend', handleFirstGesture, { capture: true, passive: true });
     window.addEventListener('click', handleFirstGesture, { capture: true, passive: true });
     window.addEventListener('keydown', handleFirstGesture, { capture: true, passive: true });

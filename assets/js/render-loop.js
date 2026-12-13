@@ -102,7 +102,7 @@ export function createRenderLoop({ store, shell, rightPanel: rp, stageCards, lef
     const { mode, targetIndex: ti, activeIndex: ai, sections, reducedMotion: rm } = s, isList = mode === 'list';
     rp.classList.toggle('is-list', isList); shell?.classList.toggle('is-list-mode', isList);
     if (shell && (isList || r === 'open-section')) { shell.scrollTop = 0; rp.style.setProperty('--cp', '0'); shell.classList.remove('is-top-compact'); }
-    if (hint) hint.textContent = isList ? 'CLICK A CARD TO OPEN' : 'SCROLL TO BROWSE';
+    if (hint) hint.textContent = isList ? 'SELECT A CARD TO OPEN' : 'SCROLL CARDS TO BROWSE';
     info.setListVisibility(isList); course.setInteractive(isList);
     if (r === 'open-section' || r === 'init') info.setSection(ai, { instant: r === 'init', reducedMotion: rm, focusHeading: r === 'open-section', announce: r === 'open-section' });
     else if (r === 'mode' && !isList) info.setSection(ai, { instant: true, reducedMotion: rm, focusHeading: true, announce: true });
