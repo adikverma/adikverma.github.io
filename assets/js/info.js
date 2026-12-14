@@ -1,5 +1,5 @@
 export function createInfoController(sections, leftScroll, announce) {
-  let current = null, timer = 0;
+  let current = null, timer = 0, enterTimer = 0;
   sections.forEach((s) => s.article.querySelectorAll('[data-placeholder]').forEach((r) => { if (r.textContent?.includes('[[')) r.hidden = true; }));
   const applyTone = (s) => { if (s?.tone) document.documentElement.style.setProperty('--tone', s.tone); };
   const hide = (el) => { el.classList.remove('is-active', 'is-entering'); el.setAttribute('aria-hidden', 'true'); el.inert = true; };
@@ -8,6 +8,7 @@ export function createInfoController(sections, leftScroll, announce) {
     const next = sections[index];
     if (!next) return;
     applyTone(next);
+    clearTimeout(enterTimer);
     if (current && current !== next.article) {
       const prev = current;
       clearTimeout(timer);
@@ -23,7 +24,12 @@ export function createInfoController(sections, leftScroll, announce) {
     el.inert = false;
     el.classList.remove('is-leaving');
     el.classList.add('is-active');
-    if (!o.instant) { el.classList.remove('is-entering'); void el.offsetWidth; el.classList.add('is-entering'); }
+    if (!o.instant) {
+      el.classList.remove('is-entering');
+      void el.offsetWidth;
+      el.classList.add('is-entering');
+      enterTimer = setTimeout(() => el.classList.remove('is-entering'), 720);
+    }
     leftScroll.scrollTop = 0;
     current = el;
     if (o.focusHeading) el.querySelector('.info-heading')?.focus({ preventScroll: true });

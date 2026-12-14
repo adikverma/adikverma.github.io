@@ -142,7 +142,11 @@
                     </p>
                     <figure class="info-portrait">
                       <picture>
-                        <source srcset="/assets/img/me.webp" type="image/webp" />
+                        <source
+                          type="image/webp"
+                          srcset="/assets/img/me-180.webp 180w, /assets/img/me-270.webp 270w, /assets/img/me-360.webp 360w, /assets/img/me.webp 540w"
+                          sizes="(min-width: 900px) 136px, (max-width: 560px) 140px, 156px"
+                        />
                         <img
                           src="/assets/img/me.jpg"
                           width="180"

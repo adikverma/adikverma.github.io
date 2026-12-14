@@ -78,7 +78,8 @@ export function createRenderLoop({ store, shell, rightPanel: rp, stageCards, lef
       c.classList.toggle('is-hover-lift', isList && ad < 0.45);
     });
 
-    leftScroll.style.opacity = (1 - mix).toFixed(3); courseLayer.style.opacity = mix.toFixed(3);
+    leftScroll.style.opacity = mix > 0 ? (1 - mix).toFixed(3) : '';
+    courseLayer.style.opacity = mix > 0 ? mix.toFixed(3) : '0';
     renderMeter(pos, mix);
     updateLabels(max(0, min(sections.length - 1, round(pos))));
     course.update(pos, mix, rm);

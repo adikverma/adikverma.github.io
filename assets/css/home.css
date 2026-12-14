@@ -361,7 +361,7 @@ html:not(.js) .section-media img {
   #about .info-portrait {
     margin-top: 0.6rem;
     width: 136px;
-    height: 165px;
+    height: 166px;
   }
 
   #about .info-stack {
@@ -543,7 +543,6 @@ html.js .left-scroll {
   padding: clamp(1.25rem, 3.2vw, 2.5rem) clamp(1.25rem, 3vw, 2.25rem) 2.5rem;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
-  transition: opacity 320ms var(--ease-out);
 }
 
 html.js .left-scroll::-webkit-scrollbar {
@@ -590,7 +589,7 @@ html.js .section-article.is-entering .info-row:nth-child(6) { animation-delay: 2
 
 @keyframes infoIn {
   from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Course layer (shown in LIST state) */
